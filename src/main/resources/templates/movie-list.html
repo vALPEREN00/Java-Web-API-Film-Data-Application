@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Film Yönetim Paneli</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Film Yönetim Paneli</h1>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="delete-button">Güvenli Çıkış</button>
+            </form>
+        </div>
+
+        <h2>OMDb'den Yeni Film Ekle</h2>
+        <form th:action="@{/search}" method="post">
+            <label for="title">Film Adı:</label>
+            <input type="text" id="title" name="title" placeholder="Veritabanına eklemek için film adı girin..." required style="width: 300px;"/>
+            <button type="submit">Ara ve Kaydet</button>
+        </form>
+        <hr>
+        
+        <h2>Kaydedilmiş Filmler</h2>
+        <form th:action="@{/movies/filter}" method="get">
+            <label for="genre">Türe Göre Filtrele:</label>
+            <input type="text" id="genre" name="genre" placeholder="Örn: Action" th:value="${lastGenre}">
+            <button type="submit">Filtrele</button>
+            <a th:href="@{/movies}" style="margin-left: 10px;">Filtreyi Temizle</a>
+        </form>
+        
+        <a th:href="@{/movies/export}">Listeyi Excel Olarak Dışa Aktar</a>
+        <table th:if="${!movies.isEmpty()}">
+            <thead>
+                <tr>
+                    <th>IMDB ID</th>
+                    <th>Başlık</th>
+                    <th>Yıl</th>
+                    <th>Süre</th>
+                    <th>Tür</th>
+                    <th>Yönetmen</th>
+                    <th>İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="movie : ${movies}">
+                    <td th:text="${movie.imdbID}"></td>
+                    <td th:text="${movie.title}"></td>
+                    <td th:text="${movie.year}"></td>
+                    <td th:text="${movie.runtime}"></td>
+                    <td th:text="${movie.genre}"></td>
+                    <td th:text="${movie.director}"></td>
+                    <td>
+                        <form th:action="@{/movies/delete/{id}(id=${movie.imdbID})}" method="post" style="display:inline; margin: 0;">
+                            <button type="submit" class="delete-button" onclick="return confirm('Bu filmi silmek istediğinizden emin misiniz?');">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div th:if="${movies.isEmpty()}">
+            <p>Veritabanında kayıtlı film bulunamadı veya filtreleme sonucu boş. Yukarıdaki formdan yeni bir film ekleyebilirsiniz.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Film Arama</title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
+<style> table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; } </style>
+</head>
+<body>
+    <h1>Veritabanındaki Filmler</h1>
+    <a th:href="@{/movies/export}">Excel Olarak Dışa Aktar</a>
+    <hr>
+    <table th:if="${!movies.isEmpty()}">
+        <thead>
+            <tr>
+                <th>IMDB ID</th>
+                <th>Başlık</th>
+                <th>Yıl</th>
+                <th>Süre</th>
+                <th>Tür</th>
+                <th>Yönetmen</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="movie : ${movies}">
+                <td th:text="${movie.imdbID}"></td>
+                <td th:text="${movie.title}"></td>
+                <td th:text="${movie.year}"></td>
+                <td th:text="${movie.runtime}"></td>
+                <td th:text="${movie.genre}"></td>
+                <td th:text="${movie.director}"></td>
+            </tr>
+        </tbody>
+    </table>
+    <div th:if="${movies.isEmpty()}">
+        <p>Veritabanında kayıtlı film bulunamadı.</p>
+    </div>
+    <br/>
+    <a th:href="@{/}">Ana Sayfaya Dön</a>
+</body>
+</html>
